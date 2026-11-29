@@ -289,3 +289,9 @@ main p:last-child, main ul:last-child { margin-bottom: 0; }
 .door.need .sun { background: radial-gradient(circle, rgba(126,174,216,.45), rgba(126,174,216,0) 65%); }
 .doc .tag { color: #1F5D8E; }
 .photo { background: linear-gradient(140deg, #D3E4F3, #DDE6C6); }
+
+/* ===== palette: beige/off-white -> faint blue-grey ===== */
+:root { --cream: #F3F6F9; --line: #D9E2EA; }
+footer.foot { background: #E5ECF2; }
+footer.foot .legal { border-top-color: #CCD8E3; }
+footer.foot { background: #D5DFE8; } footer.foot .legal { border-top-color: #BFCDDA; }
