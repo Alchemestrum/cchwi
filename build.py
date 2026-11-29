@@ -222,11 +222,22 @@ page("mission.html", "Our Mission", f"""
 
 <section class="strip white"><div class="wrap">
 <div class="vision">
-<h2>Our vision</h2>
-<div class="vision-cols">
-<p>The Foundation serves underserved populations, including children and families impacted by traumatic mental health histories or autism spectrum-related challenges, individuals affected by trigeminal neuralgia, veterans experiencing chronic pain or service-related neurological conditions, and individuals living with rare or difficult-to-treat neurological and pain-based disorders.</p>
-<p>Through charitable assistance, public education, research initiatives, and therapeutic activities, the Foundation works to provide hope, support, and access to care for those who lack financial or medical resources.</p>
+<div class="vision-head">
+<span class="eyebrow">Our vision</span>
+<h2>Who we exist to serve</h2>
+<p>The Foundation serves underserved populations, including:</p>
 </div>
+<ul class="vision-groups">
+<li>Children and families impacted by traumatic mental health histories or autism spectrum-related challenges</li>
+<li>Individuals affected by trigeminal neuralgia</li>
+<li>Veterans experiencing chronic pain or service-related neurological conditions</li>
+<li>Individuals living with rare or difficult-to-treat neurological and pain-based disorders</li>
+</ul>
+</div>
+<div class="vision-how">
+<p class="how-label">Through</p>
+<ul><li>Charitable assistance</li><li>Public education</li><li>Research initiatives</li><li>Therapeutic activities</li></ul>
+<p class="how-end">the Foundation works to provide hope, support, and access to care for those who lack financial or medical resources.</p>
 </div>
 </div></section>
 

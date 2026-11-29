@@ -237,3 +237,16 @@ body.clean .ph { background: none; color: inherit; padding: 0; }
 .mission-title p { font: italic 400 1.22rem/1.65 "Lora", serif; color: #E6EDF4; max-width: 800px; padding-left: 22px; border-left: 3px solid var(--green); margin-top: 18px; }
 .mission-title::before { content: ""; position: absolute; right: 70px; bottom: -150px; width: 260px; height: 260px; border-radius: 50%; border: 22px solid rgba(233,169,59,.28); }
 .vision { margin-top: 0; padding-top: 0; border-top: 0; }
+/* vision: lead-in + group list, then the "through" strip */
+.vision { grid-template-columns: 1fr 1.7fr; gap: 56px; align-items: start; }
+.vision-head h2 { margin: 6px 0 12px; }
+.vision-head p { color: var(--muted); margin: 0; }
+.vision-groups { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; counter-reset: g; }
+.vision-groups li { counter-increment: g; position: relative; padding: 18px 0 18px 52px; border-top: 1px solid #E4E0D6; font-weight: 600; color: var(--navy); line-height: 1.5; }
+.vision-groups li::before { content: counter(g, decimal-leading-zero); position: absolute; left: 0; top: 17px; font: 800 1.1rem "Montserrat", sans-serif; color: var(--sun); }
+.vision-how { margin-top: 44px; background: var(--green-lt); border-radius: 22px; padding: 28px 36px; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; align-items: center; }
+.vision-how .how-label { margin: 0; font: italic 400 1.3rem "Lora", serif; color: var(--navy); }
+.vision-how ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.vision-how li { background: var(--white); color: var(--navy); font: 700 .92rem "Montserrat", sans-serif; padding: 9px 16px; border-radius: 999px; }
+.vision-how .how-end { grid-column: 1 / -1; margin: 6px 0 0; font: italic 400 1.2rem/1.55 "Lora", serif; color: var(--navy); }
+@media (max-width: 900px) { .vision-groups, .vision-how { grid-template-columns: 1fr; } }
