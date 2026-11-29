@@ -4,9 +4,14 @@
 Edit content below, then run:  python3 build.py
 Yellow-highlighted text = placeholder Leslie still needs to supply.
 """
+import sys
 from pathlib import Path
 
-OUT = Path(__file__).parent
+# python3 build.py      -> v2 (this folder)
+# python3 build.py v3   -> v3 "Floral Portrait" (../v3): same content, own hero, fonts, colors
+V3 = len(sys.argv) > 1 and sys.argv[1] == "v3"
+OUT = Path(__file__).parent.parent / "v3" if V3 else Path(__file__).parent
+OUT.mkdir(exist_ok=True)
 
 
 def ph(t):
@@ -36,6 +41,26 @@ TRAIL_HEAD = ('<svg class="trail" viewBox="0 0 400 300" preserveAspectRatio="xMa
               '<line x1="330" y1="10" x2="330" y2="-10"/><line x1="372" y1="28" x2="388" y2="14"/>'
               '<line x1="288" y1="28" x2="272" y2="14"/><line x1="384" y1="62" x2="400" y2="62"/>'
               '<line x1="276" y1="62" x2="260" y2="62"/></g></svg>')
+if V3:  # rose dotted trail, eucalyptus path, gold sun
+    TRAIL_STEPS = TRAIL_STEPS.replace("#86A524", "#D98AA3")
+    TRAIL_HEAD = TRAIL_HEAD.replace("#86A524", "#7DB39A").replace("#EDA64B", "#D4AE55")
+
+if V3:
+    FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600"
+             "&family=Great+Vibes&family=Montserrat:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap")
+    CSS = '<link rel="stylesheet" href="../v2/style.css">\n<link rel="stylesheet" href="v3.css">'
+    PROTO = ("<div class=\"proto\">PROTOTYPE v3 <button onclick=\"document.body.classList.toggle('clean')\">Toggle placeholders</button>"
+             "<a href=\"../v2/index.html\">See v2</a><a href=\"../index.html\">See v1</a></div>")
+else:
+    FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400"
+             "&family=Montserrat:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap")
+    CSS = '<link rel="stylesheet" href="style.css">'
+    PROTO = """<div class="proto">PROTOTYPE v2 <button onclick="document.body.classList.toggle('clean')">Toggle placeholders</button><button class="alt-btn" onclick="ccfAlt(!document.body.classList.contains('alt'))">Alt colors</button><a href="../v3/index.html">See v3</a><a href="../index.html">See v1</a></div>
+<script>
+/* Alt color test: emerald + pink, Donate door on the left. Remembered across pages; ?alt=1 / ?alt=0 in the URL sets it. */
+function ccfAlt(on) { document.body.classList.toggle('alt', on); try { localStorage.setItem('ccfAlt', on ? '1' : '0'); } catch (e) {} }
+(function () { var q = new URLSearchParams(location.search).get('alt'); var on = q !== null ? q === '1' : (function () { try { return localStorage.getItem('ccfAlt') === '1'; } catch (e) { return false; } })(); ccfAlt(on); })();
+</script>"""
 
 
 def page(fn, title, body):
@@ -49,8 +74,8 @@ def page(fn, title, body):
 <title>{title} | Carmen Care Foundation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Montserrat:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="{FONTS}" rel="stylesheet">
+{CSS}
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -77,12 +102,7 @@ def page(fn, title, body):
   <div class="legal">Carmen Care Foundation is a 501(c)(3) nonprofit organization, EIN {EIN}. Donations are tax-deductible to the extent allowed by law. &copy; 2026 Carmen Care Foundation.</div>
 </div></footer>
 <nav class="quickbar"><a href="tel:">&#9742; Call</a><a href="get-help.html">Get Help</a><a class="give" href="donate.html">Donate</a></nav>
-<div class="proto">PROTOTYPE v2 <button onclick="document.body.classList.toggle('clean')">Toggle placeholders</button><button class="alt-btn" onclick="ccfAlt(!document.body.classList.contains('alt'))">Alt colors</button><a href="../index.html">See v1</a></div>
-<script>
-/* Alt color test: emerald + pink, Donate door on the left. Remembered across pages; ?alt=1 / ?alt=0 in the URL sets it. */
-function ccfAlt(on) {{ document.body.classList.toggle('alt', on); try {{ localStorage.setItem('ccfAlt', on ? '1' : '0'); }} catch (e) {{}} }}
-(function () {{ var q = new URLSearchParams(location.search).get('alt'); var on = q !== null ? q === '1' : (function () {{ try {{ return localStorage.getItem('ccfAlt') === '1'; }} catch (e) {{ return false; }} }})(); ccfAlt(on); }})();
-</script>
+{PROTO}
 </body>
 </html>
 """)
@@ -105,7 +125,7 @@ def closer(h2="Every gift opens a door.", p="Your donation helps a neighbor reac
 
 
 # ============================================================ HOME
-page("index.html", "Home", f"""
+HOME_TOP = f"""
 <section class="doors">
   <div class="door need">
     <span class="kicker">For individuals &amp; families</span>
@@ -124,7 +144,9 @@ page("index.html", "Home", f"""
     <div class="sun"></div>
   </div>
 </section>
+"""
 
+HOME_REST = f"""
 <div class="trust"><div class="wrap">
   <span>501(c)(3) public charity</span><span>EIN {EIN}</span><span>Our IRS filings are public</span>
   <a href="financials.html">See our financials &rarr;</a>
@@ -168,7 +190,49 @@ page("index.html", "Home", f"""
 </div></section>
 
 {closer()}
-""")
+"""
+
+if V3:
+    VALUE_ICONS = {
+        "heart": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/><path d="M11 24h8l3-5 4 10 3-5h8"/></svg>',
+        "lotus": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 38c-5-4-7-9-7-14s3-10 7-14c4 4 7 9 7 14s-2 10-7 14z"/><path d="M24 38c-8 0-15-4-18-11 5-1 10 0 13 3M24 38c8 0 15-4 18-11-5-1-10 0-13 3"/><path d="M8 41h32"/></svg>',
+        "people": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="15" r="5"/><circle cx="11" cy="19" r="4"/><circle cx="37" cy="19" r="4"/><path d="M14 38v-4a10 10 0 0 1 20 0v4M3 38v-3a8 8 0 0 1 10-7.5M45 38v-3a8 8 0 0 0-10-7.5"/></svg>',
+        "ribbon": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c-5 0-8 4-8 8 0 6 8 14 13 24l6-4c-3-7-11-14-11-20M24 6c5 0 8 4 8 8 0 4-3 8-6 11M19 26c-3 4-5 8-6 12l6 4c1-3 3-7 6-10"/></svg>',
+    }
+    HOME_TOP = f"""
+<section class="hero3">
+  <div class="art" role="img" aria-label="A smiling family of veterans, parents, grandparents, children, and a golden retriever, framed by roses, hydrangeas, and green and gold ribbons">
+    <img class="hero-logo" src="../assets/logo.png" alt="Carmen Care Foundation: offering hope for physical and mental health to those in need">
+  </div>
+  <div class="copy">
+    <p class="script">Together,</p>
+    <h1>we can create a healthier, hope-filled tomorrow.</h1>
+    <svg class="flourish" viewBox="0 0 300 30" aria-hidden="true"><path d="M5 15 H125 M175 15 H295" stroke="#C9A24A" stroke-width="1.6" stroke-linecap="round"/><path d="M150 25 C138 16 132 10 138 5 C142 2 148 4 150 9 C152 4 158 2 162 5 C168 10 162 16 150 25 Z" fill="none" stroke="#C9A24A" stroke-width="1.8"/></svg>
+    <div class="hero-btns">
+      <a class="pill donate" href="donate.html"><span class="ic">&#9825;</span>Donate<span class="go">&rarr;</span></a>
+      <a class="pill help" href="get-help.html"><span class="ic">&#10047;</span>Get Help<span class="go">&rsaquo;</span></a>
+      <a class="pill mission" href="mission.html"><span class="ic">&#9734;</span>Our Mission<span class="go">&rsaquo;</span></a>
+    </div>
+    <p class="hero-call">Need help now? Call <a href="tel:">{PHONE_T}</a></p>
+  </div>
+</section>
+
+<section class="values"><div class="wrap">
+  <div class="val">{VALUE_ICONS["heart"]}<span>Healing<br>Support</span></div>
+  <div class="val">{VALUE_ICONS["lotus"]}<span>Compassionate<br>Care</span></div>
+  <div class="val">{VALUE_ICONS["people"]}<span>Stronger<br>Communities</span></div>
+  <div class="val">{VALUE_ICONS["ribbon"]}<span>Hope for a<br>Brighter Future</span></div>
+  <p class="val-tag">Because everyone deserves a chance to heal.</p>
+</div></section>
+"""
+    # the hero already shows the logo and the family, so keep only the mission statement
+    a = HOME_REST.index('<section class="sec intro">'); z = HOME_REST.index('</section>', a) + len('</section>')
+    HOME_REST = HOME_REST[:a] + """<section class="sec statement-band"><div class="wrap narrow center">
+  <span class="kicker">Our mission</span>
+  <p class="statement">Carmen Care Foundation helps people living with <b>trigeminal neuralgia</b> and other neurological disorders, as well as <b>veterans</b>, <b>children, and families</b> facing financial hardship, access physical and mental health support through qualified providers.</p>
+</div></section>""" + HOME_REST[z:]
+
+page("index.html", "Home", HOME_TOP + HOME_REST)
 
 # ============================================================ MISSION
 people = "".join(

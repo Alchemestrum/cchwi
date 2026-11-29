@@ -1,0 +1,140 @@
+/* Carmen Care Foundation, v3 "Floral Portrait"
+   Loaded after ../v2/style.css. Palette pulled from the hero art:
+   ribbon emerald, ribbon gold, rose blush, hydrangea blue, garden mint, parchment cream. */
+:root {
+  --cream: #FDFAF5;      /* parchment (matches the art's misty top) */
+  --peach: #FBE8EE;      /* rose blush bands */
+  --sage: #E3F0E5;       /* garden mint bands */
+  --hydra: #E4ECF8;      /* hydrangea blue accent band */
+  --gold: #C9A24A;       /* ribbon gold */
+  --green: #3E9B6E;
+  --green-btn: #0F5A3F;  /* ribbon emerald: buttons */
+  --green-hov: #0B4631;
+  --navy: #0F3D2E;       /* deep emerald ink: headings, dark bands */
+  --ink: #2E3B35;
+  --muted: #5F6C66;
+  --line: #EADFCB;
+  --rose: #B4536F;       /* rose accent: labels, arrows */
+}
+body { background: var(--cream); color: var(--ink); }
+
+/* type: Cormorant Garamond (headings), Great Vibes (accents only), Nunito Sans (body) */
+h1, h2, h3, .who h3, .doc b, .give-box .amts span, .callbox .num, .impact .n, .path-steps .dot {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; letter-spacing: 0;
+}
+h1 { font-size: clamp(2.5rem, 4vw, 3.6rem); }
+h2 { font-size: clamp(2rem, 2.9vw, 2.65rem); }
+h3 { font-size: 1.5rem; }
+.who h3 { font-size: 1.7rem; }
+.statement, .pull, em.soft { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; }
+.statement { font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.4; }
+.statement b { font-weight: 700; color: var(--green-btn); }
+.pull { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+em.soft { color: var(--rose); font-weight: 600; }
+.kicker { color: var(--rose); }
+.board .role { color: var(--rose); }
+.who .arrow { color: var(--rose); }
+ul.dots li::before { background: #D98AA3; }
+
+/* header */
+.top { background: var(--cream); border-bottom: 2px solid #E8D6A6; }
+.word i { color: var(--green); }
+nav.menu a:hover { background: var(--sage); }
+nav.menu a.on { color: var(--green-btn); text-decoration-color: var(--gold); }
+.phone-pill { background: var(--peach); }
+
+/* ---------- hero: the floral portrait, fading into parchment on the right ---------- */
+.hero3 {
+  --h: clamp(420px, 36vw, 620px);
+  --cw: min(440px, 40vw);
+  --cr: max(28px, calc((100vw - 1120px) / 2 + 28px));
+  position: relative; height: var(--h); overflow: hidden; background: var(--cream);
+}
+.hero3 .art {
+  position: absolute; top: 0; bottom: 0; aspect-ratio: 1672 / 941;
+  right: calc(var(--cr) + var(--cw) - 70px);
+  background: url("../assets/hero-floral.jpg") center / cover no-repeat;
+}
+.hero3 .art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--cream) 0%, rgba(253,250,245,0) 5%, rgba(253,250,245,0) 76%, var(--cream) 99%);
+}
+.hero-logo { position: absolute; z-index: 1; left: 9%; top: 2%; height: 19%; width: auto; }
+.hero3 .copy {
+  position: absolute; z-index: 2; right: var(--cr); width: var(--cw);
+  top: 50%; transform: translateY(-50%); text-align: center;
+}
+.hero3 .script { font: 400 clamp(3.2rem, 5vw, 4.8rem)/1 "Great Vibes", cursive; color: var(--green-btn); margin: 0; }
+.hero3 h1 { font: italic 600 clamp(1.75rem, 2.5vw, 2.35rem)/1.15 "Cormorant Garamond", serif; color: var(--navy); margin: 2px 0 6px; }
+.flourish { display: block; width: 230px; height: 24px; margin: 6px auto 18px; }
+.hero-btns { display: grid; gap: 12px; }
+.pill {
+  display: flex; align-items: center; gap: 14px; padding: 13px 24px; border-radius: 999px;
+  font: 600 1.4rem/1 "Cormorant Garamond", serif; text-decoration: none;
+  border: 1.5px solid var(--gold); box-shadow: 0 6px 18px rgba(15,61,46,.14), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .15s, box-shadow .15s;
+}
+.pill:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,61,46,.2); }
+.pill .ic { width: 26px; text-align: center; font-size: 1.25rem; }
+.pill .go { margin-left: auto; font-family: "Nunito Sans", sans-serif; font-size: 1.2rem; }
+.pill.donate { background: linear-gradient(180deg, #16734F, #0F5A3F); color: #fff; }
+.pill.donate .ic { color: #EBCB72; }
+.pill.help { background: linear-gradient(180deg, #FCD9E3, #F4B8CA); color: var(--navy); }
+.pill.help .ic { color: var(--rose); }
+.pill.mission { background: linear-gradient(180deg, #E6F2DD, #CFE5C2); color: var(--navy); }
+.pill.mission .ic { color: #3E7D4F; }
+.hero-call { font-size: .92rem; color: var(--muted); margin: 14px 0 0; }
+.hero-call a { color: var(--navy); font-weight: 800; }
+
+/* ---------- values strip (from the concept's bottom band) ---------- */
+.values { background: #FBF5EA; border-top: 3px solid var(--gold); padding: 26px 0; }
+.values .wrap { display: grid; grid-template-columns: repeat(4, 1fr) 1.5fr; align-items: center; }
+.val { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 0 10px;
+  font: 600 1.2rem/1.15 "Cormorant Garamond", serif; color: var(--navy); border-right: 1px solid #DCC58E; }
+.val svg { width: 44px; height: 44px; color: var(--green-btn); }
+.val-tag { font: 400 2rem/1.15 "Great Vibes", cursive; color: var(--rose); text-align: center; margin: 0; padding-left: 18px; }
+
+/* bands */
+.trust { background: var(--navy); }
+.sec.white { background: #FFFFFF; }
+.statement-band { background: var(--cream); }
+.statement-band .statement { margin-top: 4px; }
+.photo { background: linear-gradient(140deg, #FBE8EE, #E3F0E5 60%, #E4ECF8); }
+.doc .tag { background: var(--peach); color: #9C2F55; }
+.doc:first-of-type, .who { border-top-color: var(--gold); }
+.callbox { background: var(--navy); }
+.callbox .num { color: #EBCB72; }
+.give-box .freq span.on { background: var(--green-btn); }
+.give-box .amts span.on { border-color: var(--green-btn); background: var(--sage); }
+.path-steps .dot { background: var(--gold); }
+.btn.line { border-color: var(--navy); color: var(--navy); }
+
+/* footer: deep emerald with gold headings */
+footer.foot { background: var(--navy); color: #E8E0CC; border-top: 3px solid var(--gold); }
+footer.foot h4 { color: #E3C46E; }
+footer.foot a { color: #F4EEDF; }
+footer.foot a:hover { color: #F4B8CA; }
+footer.foot .legal { border-top-color: rgba(201,162,74,.35); color: #BCC8BF; }
+.logo-foot { background: var(--cream); padding: 14px 18px; border-radius: 16px; width: 220px; }
+.quickbar { background: #0B2E22; }
+.quickbar a.give { background: #16734F; }
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .hero3 { height: auto; }
+  .hero3 .art { position: relative; right: auto; width: 100%; height: auto; }
+  .hero3 .art::after { background: linear-gradient(to bottom, rgba(253,250,245,0) 80%, var(--cream) 100%); }
+  .hero3 .copy { position: static; transform: none; width: auto; padding: 8px 28px 40px; }
+  .values .wrap { grid-template-columns: repeat(2, 1fr); gap: 22px 0; }
+  .val:nth-child(2n) { border-right: 0; }
+  .val-tag { grid-column: 1 / -1; padding: 0; }
+}
+
+/* round 2: taller hero, logo in the clear sky above the family */
+.hero3 { --h: clamp(470px, 40vw, 660px); }
+.hero-logo { left: 19%; top: 1%; height: 18.5%; filter: drop-shadow(0 0 10px rgba(253,250,245,.95)) drop-shadow(0 0 22px rgba(253,250,245,.8)); }
+.statement b { color: #2F8A5F; }
+@media (max-width: 900px) { .hero-logo { left: 22%; height: 18%; } }
+/* round 3: narrower copy column + more overlap so the left of the photo is not clipped */
+.hero3 { --cw: min(400px, 36vw); }
+.hero3 .art { right: calc(var(--cr) + var(--cw) - 100px); }
