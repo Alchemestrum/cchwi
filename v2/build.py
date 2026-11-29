@@ -24,8 +24,8 @@ NAV = [("index.html", "Home"), ("mission.html", "Our Mission"), ("how-we-help.ht
        ("stories.html", "Stories of Hope"), ("get-help.html", "Get Help"), ("donate.html", "Donate")]
 
 # winding path between the three steps (matches the logo's path)
-TRAIL_STEPS = ('<svg class="trail" viewBox="0 0 100 690" preserveAspectRatio="none" aria-hidden="true">'
-               '<path d="M57 32 C3 32, 3 150, 3 262 C57 262, 57 380, 57 492" fill="none" stroke="#86A524" stroke-width="5" '
+TRAIL_STEPS = ('<svg class="trail" viewBox="0 0 100 570" preserveAspectRatio="none" aria-hidden="true">'
+               '<path d="M57 28 C3 28, 3 125, 3 218 C57 218, 57 315, 57 408" fill="none" stroke="#86A524" stroke-width="5" '
                'stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/></svg>')
 # path rising to a sunrise, used in inner page headers
 TRAIL_HEAD = ('<svg class="trail" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">'
