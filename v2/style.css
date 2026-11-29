@@ -206,3 +206,6 @@ body.clean .ph { background: none; color: inherit; padding: 0; }
 @media (max-width: 820px) { .doors { min-height: 0; } }
 /* fixed step height so the winding trail lands exactly on each dot */
 @media (min-width: 821px) { .path-steps .step, .path-steps .step:last-of-type { height: 230px; padding-bottom: 0; } }
+/* full logo: home mission section + footer */
+.logo-hero { width: min(420px, 80%); margin: 0 auto 56px; }
+.logo-foot { width: 250px; max-width: 100%; }

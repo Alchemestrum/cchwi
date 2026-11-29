@@ -65,8 +65,7 @@ def page(fn, title, body):
 <footer class="foot"><div class="wrap">
   <div class="cols">
     <div>
-      <a class="word" href="index.html"><b>CARMEN CARE</b><i>FOUNDATION</i></a>
-      <p style="margin-top:16px">Offering hope for physical and mental health to those in need.</p>
+      <a href="index.html"><img class="logo-foot" src="../assets/logo.png" alt="Carmen Care Foundation"></a>
     </div>
     <div><h4>Find your way</h4>
       <a href="get-help.html">I need help</a><a href="donate.html">I want to help</a>
@@ -127,6 +126,7 @@ page("index.html", "Home", f"""
 </div></div>
 
 <section class="sec"><div class="wrap">
+  <img class="logo-hero" src="../assets/logo.png" alt="Carmen Care Foundation: offering hope for physical and mental health to those in need">
   <p class="statement narrow center">Carmen Care Foundation helps people living with <b>trigeminal neuralgia</b> and other neurological disorders, as well as <b>veterans</b>, <b>children, and families</b> facing financial hardship, access physical and mental health support through qualified providers.</p>
   <img class="big-photo" src="{HERO}" alt="Veterans, parents, grandparents, and children smiling together">
 </div></section>
