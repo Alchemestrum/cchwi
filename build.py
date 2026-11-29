@@ -124,12 +124,13 @@ def title_banner(eyebrow, h1, sub):
 </div></section>"""
 
 
-def donate_band():
+def donate_band(h2="Help someone take the next step.",
+                p="Your gift can help a person in pain afford an appointment they&rsquo;ve been putting off, a family get support for their child, or a veteran meet with someone who understands what they&rsquo;re carrying."):
     return f"""<section class="strip tight navy"><div class="wrap split">
 <div>
 <span class="eyebrow">Make a difference</span>
-<h2>Your gift opens the door to care.</h2>
-<p>Every donation helps a neighbor reach the physical or mental health support they could not afford on their own.</p>
+<h2>{h2}</h2>
+<p>{p}</p>
 </div>
 <div class="btn-row" style="justify-content:flex-end">
 <a class="btn" href="donate.html">Donate Now</a>
@@ -142,7 +143,10 @@ def donate_band():
 page("index.html", "Home", f"""
 <section class="hero-intro"><div class="wrap">
 <img src="assets/logo.png" alt="Carmen Care Foundation logo">
-<p class="lead">Carmen Care Foundation helps people living with trigeminal neuralgia and other neurological disorders, as well as veterans, children, and families facing financial hardship, access physical and mental health support through qualified providers.</p>
+<div>
+<h1 class="tagline">Helping people access care when they need it most.</h1>
+<p class="lead">Carmen Care Foundation helps people living with trigeminal neuralgia and other neurological conditions, as well as veterans, children, and families facing financial hardship, access physical and mental health support through qualified providers.</p>
+</div>
 </div></section>
 
 <section class="hero-panel"><div class="wrap">
@@ -155,17 +159,25 @@ page("index.html", "Home", f"""
 </div>
 </div></section>
 
-<section class="strip"><div class="wrap">
-<div class="center narrow">
-<span class="eyebrow">Who we help</span>
-<h2>Care should not depend on what you can afford.</h2>
-<p>We connect people with qualified physical and mental health providers and help cover the costs that stand in the way.</p>
+<section class="strip white"><div class="wrap">
+<div class="center narrow"><span class="eyebrow">Why we exist</span><h2>When the cost of care stands in the way</h2></div>
+<div class="grid g3" style="margin-top:36px">
+<div class="card top-sun"><h3>A family</h3><p>A family may finally find a provider who understands their child&rsquo;s needs and still be unable to afford the visits.</p></div>
+<div class="card top-green"><h3>Someone in pain</h3><p>Someone living with severe facial pain may have already spent much of their savings looking for relief.</p></div>
+<div class="card top-navy"><h3>A veteran</h3><p>A veteran may be ready to reach out for support and find that the cost puts it out of reach.</p></div>
 </div>
-<div class="grid g4" style="margin-top:40px">
-<div class="card top-green">{icon("nerve","green")}<h3>Trigeminal Neuralgia</h3><p>Support for people living with trigeminal neuralgia and other neurological disorders.</p><a class="more" href="how-we-help.html#tn">Learn more &rarr;</a></div>
-<div class="card top-navy">{icon("star","navy")}<h3>Veterans</h3><p>Helping those who served reach the care they need for body and mind.</p><a class="more" href="how-we-help.html#veterans">Learn more &rarr;</a></div>
-<div class="card top-sun">{icon("family","sun")}<h3>Children &amp; Families</h3><p>Access to care for kids and the families who love them.</p><a class="more" href="how-we-help.html#families">Learn more &rarr;</a></div>
-<div class="card top-sky">{icon("hand","sky")}<h3>Financial Hardship</h3><p>Assistance for individuals whose finances keep them from treatment.</p><a class="more" href="how-we-help.html#hardship">Learn more &rarr;</a></div>
+<div class="center narrow" style="margin-top:34px">
+<p class="lead">Carmen Care Foundation helps eligible individuals and families cover the cost of care.</p>
+<p>Donations and grants can help pay for an initial visit or support a series of visits when ongoing care is needed.</p>
+</div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+<div class="center narrow"><span class="eyebrow">Who we serve</span><h2>Care should not depend on what you can afford.</h2></div>
+<div class="grid g3" style="margin-top:40px">
+<div class="card top-green">{icon("nerve","green")}<h3>People Living with Neurological Conditions</h3><p>We help people living with trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions access care and support suited to their needs.</p><a class="more" href="how-we-help.html#tn">Learn more &rarr;</a></div>
+<div class="card top-sun">{icon("family","sun")}<h3>Children &amp; Families</h3><p>We help families access individualized support for autistic children, children facing emotional challenges, and children who have been adopted, as well as counseling and support for parents and caregivers.</p><a class="more" href="how-we-help.html#families">Learn more &rarr;</a></div>
+<div class="card top-navy">{icon("star","navy")}<h3>Veterans</h3><p>We help veterans facing persistent pain, trauma, or emotional distress access physical and mental health support through qualified providers.</p><a class="more" href="how-we-help.html#veterans">Learn more &rarr;</a></div>
 </div>
 </div></section>
 
@@ -180,12 +192,12 @@ page("index.html", "Home", f"""
 </div></section>
 
 <section class="strip green"><div class="wrap split">
-<div class="photo">Photo for a featured story (with permission)</div>
+<div class="photo">{ph("Photo: Lee back on the ice, or Leslie and Lee (with permission)")}</div>
 <div>
-<span class="eyebrow">Stories of hope</span>
-<p class="quote">&ldquo;{ph("A short quote from someone the Foundation helped, shared with their permission.")}&rdquo;</p>
-<p class="quote-by">{ph("First name, City")}</p>
-<a class="btn ghost" href="stories.html">Read More Stories</a>
+<span class="eyebrow">Why this is personal</span>
+<p class="quote">&ldquo;Lee&rsquo;s grandparents gave her family a way forward when the cost of care stood in the way.&rdquo;</p>
+<p>Carmen Care Foundation exists to help make that same kind of support possible for someone else.</p>
+<a class="btn ghost" href="mission.html#personal">Read Lee&rsquo;s Story</a>
 </div>
 </div></section>
 
@@ -200,24 +212,31 @@ board = "\n".join(
 page("mission.html", "Our Mission", f"""
 {title_banner("Our Mission", "Offering hope for physical and mental health to those in need.", "Why the Foundation exists, who we serve, and the people who lead us.")}
 
-<section class="strip white"><div class="wrap split">
-<div>
-<span class="eyebrow">Why we exist</span>
-<h2>No one should go without care because of cost.</h2>
-<p>{ph("The story of how and why Carmen Care Foundation was started. Who is Carmen? What moment made this mission personal?")}</p>
-<p>Carmen Care Foundation helps people access physical and mental health support through qualified providers, with a focus on those who are too often left to face the cost of care alone.</p>
+<section class="strip white"><div class="wrap">
+<div class="center narrow"><span class="eyebrow">Mission statement</span><h2>What we work toward</h2></div>
+<div class="grid g2" style="margin-top:36px;align-items:stretch">
+<div class="card top-green"><h3>Our Goal</h3><p>Carmen Care Foundation exists to relieve suffering and improve quality of life for individuals experiencing emotional trauma, severe neurological pain, and complex chronic conditions, by expanding access to therapeutic, non-invasive, integrative interventions, support, education, and charitable care.</p></div>
+<div class="card top-sun"><h3>Our Vision</h3><p>The Foundation serves underserved populations, including children and families impacted by traumatic mental health histories or autism spectrum-related challenges, individuals affected by trigeminal neuralgia, veterans experiencing chronic pain or service-related neurological conditions, and individuals living with rare or difficult-to-treat neurological and pain-based disorders.</p><p>Through charitable assistance, public education, research initiatives, and therapeutic activities, the Foundation works to provide hope, support, and access to care for those who lack financial or medical resources.</p></div>
 </div>
-<div class="photo">Photo: founder, or a meaningful family photo</div>
 </div></section>
 
-<section class="strip"><div class="wrap">
-<div class="center narrow"><span class="eyebrow">Who we serve</span><h2>The people at the heart of our work</h2></div>
-<div class="grid g2" style="margin-top:36px">
-<div class="card top-green"><h3>People living with neurological disorders</h3><p>Including trigeminal neuralgia, a condition that causes severe facial pain and can be difficult and costly to treat.</p></div>
-<div class="card top-navy"><h3>Veterans</h3><p>Men and women who served our country and need help reaching physical or mental health care.</p></div>
-<div class="card top-sun"><h3>Children &amp; families</h3><p>Families working to get the right care for their kids and each other.</p></div>
-<div class="card top-sky"><h3>Individuals facing financial hardship</h3><p>People whose circumstances put needed treatment out of reach.</p></div>
+<section id="personal" class="strip"><div class="wrap split">
+<div>
+<span class="eyebrow">Our story</span>
+<h2>Why this is personal</h2>
+<p>When Leslie Carmen&rsquo;s daughter Lee was 17, trigeminal neuralgia brought her life to a standstill. The facial pain was so severe that she couldn&rsquo;t go to school, spent entire days in bed, and had to give up hockey, the sport she loved. When the family finally found care they hoped might help, they had no way to pay for it.</p>
+<p>Lee&rsquo;s grandparents stepped in and covered the cost of her treatments. Leslie believes their generosity saved her daughter&rsquo;s life. She still remembers the joy of seeing Lee back on the ice. She also remembers the helplessness she felt before her parents stepped in, when something that might help her daughter was within reach and she couldn&rsquo;t afford it.</p>
+<p>That experience helped shape Leslie&rsquo;s commitment to Carmen Care Foundation, where she serves as vice president. She wants families who don&rsquo;t have someone they can call for financial help to have somewhere to turn.</p>
 </div>
+<div class="photo">{ph("Photo: Lee back on the ice, or Leslie and Lee (with permission)")}</div>
+</div></section>
+
+<section class="strip green"><div class="wrap narrow">
+<span class="eyebrow">Our work</span>
+<h2>How we put our mission into practice</h2>
+<p>Donations and grants help the Foundation cover eligible care costs through qualified providers. That assistance can help someone afford a first appointment or continue with a series of visits when ongoing support is needed. Depending on the person&rsquo;s needs, it may help a veteran access trauma-informed counseling, a family find individualized support for an autistic child, or someone living with severe facial pain get to an appointment they&rsquo;ve been putting off.</p>
+<p>As the program grows, we aim to track how many people receive help, how much financial assistance we award, and what kinds of care that assistance makes accessible. Those measures will help us show donors and grant partners what their support made possible and understand where people still face barriers to care.</p>
+<p class="quote center" style="margin-top:30px">Lee&rsquo;s grandparents gave her family a way forward when the cost of care stood in the way. Carmen Care Foundation exists to help make that same kind of support possible for someone else.</p>
 </div></section>
 
 <section class="strip sky"><div class="wrap">
@@ -247,23 +266,23 @@ def help_block(anchor, eyebrow, h2, intro, bullets, photo, bg, flip):
 
 page("how-we-help.html", "How We Help", f"""
 {title_banner("How We Help", "Helping you reach the care you need.", "We help people access physical and mental health support through qualified providers. Here is who we serve and what that support can look like.")}
-{help_block("veterans", "Veterans", "Care for those who served.",
-    "Veterans often face long waits, gaps in coverage, or costs that keep them from the care they need.",
-    [ph("Type of support, e.g. help paying for counseling or therapy"), ph("Type of support"), ph("Type of support")],
-    "Photo: veteran", "white", False)}
-{help_block("families", "Children &amp; Families", "Support for kids and the people who love them.",
-    "When a child or parent needs care, the whole family feels it. We help families get the support they need.",
-    [ph("Type of support"), ph("Type of support"), ph("Type of support")],
-    "Photo: parent and child", "green", True)}
-{help_block("tn", "Trigeminal Neuralgia", "Relief from pain should be within reach.",
-    "Trigeminal neuralgia and other neurological disorders can cause intense pain and make everyday life hard. Specialist care can be costly. We help people connect with qualified providers and treatment.",
-    [ph("Type of support, e.g. specialist visits"), ph("Type of support, e.g. treatment costs"), ph("Type of support")],
+{help_block("tn", "Neurological Conditions", "Relief from pain should be within reach.",
+    "We help people living with trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions access care and support suited to their needs.",
+    ["Care for trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions", "Help paying for a first appointment", "Support for a series of visits when ongoing care is needed"],
     "Photo or illustration", "white", False)}
+{help_block("families", "Children &amp; Families", "Support for kids and the people who love them.",
+    "When a child needs care, the whole family feels it. We help families access support suited to their child.",
+    ["Individualized support for autistic children", "Support for children facing emotional challenges and children who have been adopted", "Counseling and support for parents and caregivers"],
+    "Photo: parent and child", "green", True)}
+{help_block("veterans", "Veterans", "Care for those who served.",
+    "We help veterans facing persistent pain, trauma, or emotional distress access physical and mental health support through qualified providers.",
+    ["Trauma-informed counseling", "Support for persistent pain, trauma, or emotional distress", "Help with a first visit or ongoing care"],
+    "Photo: veteran", "white", False)}
 <section id="hardship" class="strip sky"><div class="wrap narrow center">
 {icon("hand","navy").replace('class="icon navy"', 'class="icon navy" style="margin:0 auto 16px"')}
 <span class="eyebrow">Financial Hardship</span>
 <h2>Cost should never be the reason someone goes without care.</h2>
-<p>Across every group we serve, we give special consideration to individuals and families facing financial hardship. {ph("Add any income guidelines or documentation needed, if applicable.")}</p>
+<p>Carmen Care Foundation helps eligible individuals and families cover the cost of care. Donations and grants can help pay for an initial visit or support a series of visits when ongoing care is needed. {ph("Add any income guidelines or documentation needed, if applicable.")}</p>
 <div class="btn-row" style="justify-content:center"><a class="btn navy" href="get-help.html">See If You Qualify</a></div>
 </div></section>
 {donate_band()}
@@ -272,7 +291,7 @@ page("how-we-help.html", "How We Help", f"""
 # =================================================================== STORIES
 stories = "\n".join(
     f'<div class="card"><div class="photo" style="min-height:200px;margin-bottom:20px">Photo (with permission)</div><span class="eyebrow">{cat}</span><p class="quote" style="font-size:1.1rem">&ldquo;{ph("Short story or quote, two to four sentences.")}&rdquo;</p><p class="quote-by">{ph("First name, City")}</p></div>'
-    for cat in ["Veterans", "Children &amp; Families", "Trigeminal Neuralgia"]
+    for cat in ["Neurological Conditions", "Children &amp; Families", "Veterans"]
 )
 page("stories.html", "Stories of Hope", f"""
 {title_banner("Stories of Hope", "What access to care can mean.", "Real stories from people and families the Foundation has helped, shared with their permission.")}
@@ -323,7 +342,7 @@ page("get-help.html", "Get Help", f"""
 <h2>Who is eligible</h2>
 <ul class="check">
 <li>{ph("Eligibility rule, e.g. lives in [state or area]")}</li>
-<li>{ph("Eligibility rule, e.g. veteran, child or family, or person with trigeminal neuralgia or another neurological disorder")}</li>
+<li>{ph("Eligibility rule, e.g. veteran, child or family, or person living with trigeminal neuralgia, Parkinson&rsquo;s disease, or another neurological condition")}</li>
 <li>{ph("Eligibility rule, e.g. income or financial hardship guideline")}</li>
 <li>{ph("Eligibility rule")}</li>
 </ul>
@@ -332,10 +351,9 @@ page("get-help.html", "Get Help", f"""
 {icon("care","sun")}
 <h2>What assistance may cover</h2>
 <ul class="check">
-<li>{ph("e.g. visits with qualified physical health providers")}</li>
-<li>{ph("e.g. counseling or mental health services")}</li>
-<li>{ph("e.g. specialist care or treatment costs")}</li>
-<li>{ph("e.g. travel to appointments")}</li>
+<li>An initial visit with a qualified provider</li>
+<li>A series of visits when ongoing care is needed</li>
+<li>Physical and mental health support, such as trauma-informed counseling</li>
 </ul>
 <p style="font-size:.92rem;color:var(--muted)">Assistance depends on available funds and is not guaranteed.</p>
 </div>
@@ -364,7 +382,7 @@ page("donate.html", "Donate", f"""
 <div class="center narrow"><span class="eyebrow">Where your gift goes</span><h2>What donations help fund</h2></div>
 <div class="grid g3" style="margin-top:36px">
 <div class="card top-green">{icon("care","green")}<h3>Access to care</h3><p>Help paying for visits with qualified physical and mental health providers.</p></div>
-<div class="card top-sun">{icon("nerve","sun")}<h3>Specialist treatment</h3><p>Support for people facing costly care for trigeminal neuralgia and other neurological disorders.</p></div>
+<div class="card top-sun">{icon("nerve","sun")}<h3>Specialist treatment</h3><p>Support for people facing costly care for trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions.</p></div>
 <div class="card top-navy">{icon("family","navy")}<h3>Families and veterans</h3><p>Assistance for veterans, children, and families when cost stands in the way.</p></div>
 </div>
 </div></section>

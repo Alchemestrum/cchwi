@@ -152,3 +152,15 @@ footer.foot .legal { border-top-color: rgba(201,162,74,.35); color: #BCC8BF; }
   .hero3 .art { left: auto; width: 100%; }
   .hero3 .copy { left: auto; }
 }
+
+/* round 5: real content blocks */
+.vig, .gv-card { background: #FBF5EA; box-shadow: 0 1px 0 #EADFCB; }
+.vig:nth-child(1) { border-top-color: var(--rose); }
+.vig:nth-child(2) { border-top-color: var(--gold); }
+.vig:nth-child(3) { border-top-color: var(--green-btn); }
+.vig .kicker { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.25rem; letter-spacing: 0; text-transform: none; }
+.gv-card { border-top-color: var(--green-btn); }
+.gv-card:nth-child(2) { border-top-color: var(--rose); }
+.tagline { font-style: italic; color: var(--green-btn); }
+.statement-band .tagline { margin: 6px 0 10px; }
+.statement-band .tagline { font-size: clamp(2rem, 3vw, 2.6rem); font-style: normal; color: var(--navy); margin: 4px 0 16px; }

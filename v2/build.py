@@ -25,6 +25,30 @@ ADDRESS = ph("Mailing address, City, ST 00000")
 EIN = ph("XX-XXXXXXX")
 HERO = "../assets/hero-temp.jpg"
 
+# ---- Leslie's copy (Home + Mission PDFs, 2026-11-29) ----
+TAGLINE = "Helping people access care when they need it most."
+STATEMENT = ("Carmen Care Foundation helps people living with <b>trigeminal neuralgia</b> and other neurological conditions, "
+             "as well as <b>veterans</b>, <b>children, and families</b> facing financial hardship, access physical and "
+             "mental health support through qualified providers.")
+WHO = [  # (anchor, title, text)
+    ("tn", "People living with neurological conditions",
+     "We help people living with trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions access care and support suited to their needs."),
+    ("families", "Children &amp; families",
+     "We help families access individualized support for autistic children, children facing emotional challenges, and children who have been adopted, as well as counseling and support for parents and caregivers."),
+    ("veterans", "Veterans",
+     "We help veterans facing persistent pain, trauma, or emotional distress access physical and mental health support through qualified providers."),
+]
+COST_STORIES = [  # (label, sentence)
+    ("A family", "A family may finally find a provider who understands their child&rsquo;s needs and still be unable to afford the visits."),
+    ("Someone in pain", "Someone living with severe facial pain may have already spent much of their savings looking for relief."),
+    ("A veteran", "A veteran may be ready to reach out for support and find that the cost puts it out of reach."),
+]
+COST_ANSWER = ("Carmen Care Foundation helps eligible individuals and families <b>cover the cost of care.</b>",
+               "Donations and grants can help pay for an initial visit or support a series of visits when ongoing care is needed.")
+GIVE_H2 = "Help someone take the next step."
+GIVE_P = ("Your gift can help a person in pain afford an appointment they&rsquo;ve been putting off, a family get support "
+          "for their child, or a veteran meet with someone who understands what they&rsquo;re carrying.")
+
 NAV = [("index.html", "Home"), ("mission.html", "Our Mission"), ("how-we-help.html", "How We Help"),
        ("stories.html", "Stories of Hope"), ("get-help.html", "Get Help"), ("donate.html", "Donate")]
 
@@ -155,23 +179,25 @@ HOME_REST = f"""
 <section class="sec intro"><div class="wrap split">
   <div>
     <img class="logo-hero" src="../assets/logo.png" alt="Carmen Care Foundation: offering hope for physical and mental health to those in need">
-    <p class="statement">Carmen Care Foundation helps people living with <b>trigeminal neuralgia</b> and other neurological disorders, as well as <b>veterans</b>, <b>children, and families</b> facing financial hardship, access physical and mental health support through qualified providers.</p>
+    <h2 class="tagline">{TAGLINE}</h2>
+    <p class="statement">{STATEMENT}</p>
   </div>
   <img class="big-photo" src="{HERO}" alt="Veterans, parents, grandparents, and children smiling together">
 </div></section>
 
 <section class="sec white"><div class="wrap">
-  <span class="kicker">Who we help</span>
-  <h2>Care should not depend on what you can afford.</h2>
-  <div class="who">
-    <a href="how-we-help.html#tn"><h3>Trigeminal neuralgia</h3><p>And other neurological disorders that cause severe, costly-to-treat pain.</p><span class="arrow">&rarr;</span></a>
-    <a href="how-we-help.html#veterans"><h3>Veterans</h3><p>Helping those who served reach care for body and mind.</p><span class="arrow">&rarr;</span></a>
-    <a href="how-we-help.html#families"><h3>Children &amp; families</h3><p>Access to care for kids and the people who love them.</p><span class="arrow">&rarr;</span></a>
-    <a href="how-we-help.html#hardship"><h3>Financial hardship</h3><p>For anyone whose finances stand between them and treatment.</p><span class="arrow">&rarr;</span></a>
-  </div>
+  <div class="narrow center"><span class="kicker">Why we exist</span><h2>When the cost of care stands in the way</h2></div>
+  <div class="vignettes">{"".join(f'<div class="vig"><span class="kicker">{k}</span><p>{t}</p></div>' for k, t in COST_STORIES)}</div>
+  <div class="narrow center cost-answer"><p class="statement">{COST_ANSWER[0]}</p><p>{COST_ANSWER[1]}</p></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <span class="kicker">Who we serve</span>
+  <h2>Care should not depend on what you can afford.</h2>
+  <div class="who">{"".join(f'<a href="how-we-help.html#{a}"><h3>{t}</h3><p>{p}</p><span class="arrow">&rarr;</span></a>' for a, t, p in WHO)}</div>
+</div></section>
+
+<section class="sec white"><div class="wrap">
   <div class="narrow center"><span class="kicker">The path to care</span><h2>Getting help, <em class="soft">one step at a time.</em></h2></div>
   <div class="path-steps">
     {TRAIL_STEPS}
@@ -183,13 +209,13 @@ HOME_REST = f"""
 </div></section>
 
 <section class="sec sage"><div class="wrap narrow center">
-  <span class="kicker">Stories of hope</span>
-  <p class="pull">&ldquo;{ph("A short quote from someone the Foundation helped, shared with permission.")}&rdquo;</p>
-  <p class="pull-by">{ph("First name, City")}</p>
-  <a class="btn line sm" href="stories.html">Read more stories</a>
+  <span class="kicker">Why this is personal</span>
+  <p class="pull">&ldquo;Lee&rsquo;s grandparents gave her family a way forward when the cost of care stood in the way.&rdquo;</p>
+  <p class="pull-sub">Carmen Care Foundation exists to help make that same kind of support possible for someone else.</p>
+  <a class="btn line sm" href="mission.html#personal">Read Lee&rsquo;s story</a>
 </div></section>
 
-{closer()}
+{closer(GIVE_H2, GIVE_P)}
 """
 
 if V3:
@@ -229,7 +255,8 @@ if V3:
     a = HOME_REST.index('<section class="sec intro">'); z = HOME_REST.index('</section>', a) + len('</section>')
     HOME_REST = HOME_REST[:a] + """<section class="sec statement-band"><div class="wrap narrow center">
   <span class="kicker">Our mission</span>
-  <p class="statement">Carmen Care Foundation helps people living with <b>trigeminal neuralgia</b> and other neurological disorders, as well as <b>veterans</b>, <b>children, and families</b> facing financial hardship, access physical and mental health support through qualified providers.</p>
+  <h2 class="tagline">""" + TAGLINE + """</h2>
+  <p class="statement">""" + STATEMENT + """</p>
 </div></section>""" + HOME_REST[z:]
 
 page("index.html", "Home", HOME_TOP + HOME_REST)
@@ -239,27 +266,36 @@ people = "".join(
     f'<div class="person"><div class="photo round">Headshot</div><div class="role">{r}</div><h3>{ph("Full Name")}</h3><p>{ph("Two or three sentences about this person and why they serve.")}</p></div>'
     for r in ["President", "Vice President", "Treasurer", "Secretary", "Board Member", "Board Member"])
 page("mission.html", "Our Mission", f"""
-{head("Our mission", "Offering hope for physical and mental health.", "Why the Foundation exists, who we serve, and the people who lead it.")}
+{head("Our mission", "Offering hope for physical and mental health to those in need.", "Why the Foundation exists, who we serve, and the people who lead it.")}
 
-<section class="sec white"><div class="wrap split">
-  <div>
-    <span class="kicker">Why we exist</span>
-    <h2>No one should go without care because of cost.</h2>
-    <p>{ph("The story of how and why Carmen Care Foundation began. Who is Carmen? What moment made this personal?")}</p>
-    <p>Today the Foundation helps people reach physical and mental health support through qualified providers, especially those who too often face the cost of care alone.</p>
+<section class="sec white"><div class="wrap">
+  <div class="narrow center"><span class="kicker">Mission statement</span><h2>What we work toward</h2></div>
+  <div class="gv">
+    <div class="gv-card"><h3>Our goal</h3>
+      <p>Carmen Care Foundation exists to relieve suffering and improve quality of life for individuals experiencing emotional trauma, severe neurological pain, and complex chronic conditions, by expanding access to therapeutic, non-invasive, integrative interventions, support, education, and charitable care.</p></div>
+    <div class="gv-card"><h3>Our vision</h3>
+      <p>The Foundation serves underserved populations, including children and families impacted by traumatic mental health histories or autism spectrum-related challenges, individuals affected by trigeminal neuralgia, veterans experiencing chronic pain or service-related neurological conditions, and individuals living with rare or difficult-to-treat neurological and pain-based disorders.</p>
+      <p>Through charitable assistance, public education, research initiatives, and therapeutic activities, the Foundation works to provide hope, support, and access to care for those who lack financial or medical resources.</p></div>
   </div>
-  <div class="photo">Photo: founder, or a meaningful family photo</div>
 </div></section>
 
-<section class="sec"><div class="wrap narrow">
-  <span class="kicker">Who we serve</span>
-  <h2>The people at the heart of our work</h2>
-  <ul class="dots">
-    <li><b>People living with neurological disorders,</b> including trigeminal neuralgia, which causes severe facial pain and can be hard and costly to treat.</li>
-    <li><b>Veterans</b> who served our country and need help reaching physical or mental health care.</li>
-    <li><b>Children and families</b> working to get the right care for one another.</li>
-    <li><b>Individuals facing financial hardship</b> whose circumstances put treatment out of reach.</li>
-  </ul>
+<section id="personal" class="sec"><div class="wrap split">
+  <div>
+    <span class="kicker">Our story</span>
+    <h2>Why this is personal</h2>
+    <p>When Leslie Carmen&rsquo;s daughter Lee was 17, trigeminal neuralgia brought her life to a standstill. The facial pain was so severe that she couldn&rsquo;t go to school, spent entire days in bed, and had to give up hockey, the sport she loved. When the family finally found care they hoped might help, they had no way to pay for it.</p>
+    <p>Lee&rsquo;s grandparents stepped in and covered the cost of her treatments. Leslie believes their generosity saved her daughter&rsquo;s life. She still remembers the joy of seeing Lee back on the ice. She also remembers the helplessness she felt before her parents stepped in, when something that might help her daughter was within reach and she couldn&rsquo;t afford it.</p>
+    <p>That experience helped shape Leslie&rsquo;s commitment to Carmen Care Foundation, where she serves as vice president. She wants families who don&rsquo;t have someone they can call for financial help to have somewhere to turn.</p>
+  </div>
+  <div class="photo">{ph("Photo: Lee back on the ice, or Leslie and Lee (with permission)")}</div>
+</div></section>
+
+<section class="sec sage"><div class="wrap narrow">
+  <span class="kicker">Our work</span>
+  <h2>How we put our mission into practice</h2>
+  <p>Donations and grants help the Foundation cover eligible care costs through qualified providers. That assistance can help someone afford a first appointment or continue with a series of visits when ongoing support is needed. Depending on the person&rsquo;s needs, it may help a veteran access trauma-informed counseling, a family find individualized support for an autistic child, or someone living with severe facial pain get to an appointment they&rsquo;ve been putting off.</p>
+  <p>As the program grows, we aim to track how many people receive help, how much financial assistance we award, and what kinds of care that assistance makes accessible. Those measures will help us show donors and grant partners what their support made possible and understand where people still face barriers to care.</p>
+  <p class="statement center practice-close">Lee&rsquo;s grandparents gave her family a way forward when the cost of care stood in the way. Carmen Care Foundation exists to help make that same kind of support possible for someone else.</p>
 </div></section>
 
 <section class="sec white"><div class="wrap">
@@ -267,7 +303,7 @@ page("mission.html", "Our Mission", f"""
   <p>Our volunteer board guides the Foundation and keeps it accountable to the people it serves.</p></div>
   <div class="board">{people}</div>
 </div></section>
-{closer()}
+{closer(GIVE_H2, GIVE_P)}
 """)
 
 # ============================================================ HOW WE HELP
@@ -282,25 +318,31 @@ def help_sec(anchor, kicker, h2, intro, items, photo, bg, flip):
 
 page("how-we-help.html", "How We Help", f"""
 {head("How we help", "Helping you reach the care you need.", "We help people access physical and mental health support through qualified providers. Here is who we serve and what that can look like.")}
-{help_sec("tn", "Trigeminal neuralgia", "Relief from pain should be within reach.",
-          "Trigeminal neuralgia and other neurological disorders can make everyday life hard, and specialist care is costly. We help people connect with qualified providers and treatment.",
-          [ph("Type of support, e.g. specialist visits"), ph("Type of support, e.g. treatment costs"), ph("Type of support")],
+{help_sec("tn", "Neurological conditions", "Relief from pain should be within reach.",
+          WHO[0][2],
+          ["Care for trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions",
+           "Help paying for a first appointment",
+           "Support for a series of visits when ongoing care is needed"],
           "Photo or illustration", "white", False)}
-{help_sec("veterans", "Veterans", "Care for those who served.",
-          "Long waits, gaps in coverage, and cost can keep veterans from the care they need. We help close that gap.",
-          [ph("Type of support, e.g. counseling or therapy"), ph("Type of support"), ph("Type of support")],
-          "Photo: veteran", "", True)}
 {help_sec("families", "Children &amp; families", "Support for kids and the people who love them.",
-          "When a child or parent needs care, the whole family feels it. We help families get the support they need.",
-          [ph("Type of support"), ph("Type of support"), ph("Type of support")],
-          "Photo: parent and child", "white", False)}
+          "When a child needs care, the whole family feels it. We help families access support suited to their child.",
+          ["Individualized support for autistic children",
+           "Support for children facing emotional challenges and children who have been adopted",
+           "Counseling and support for parents and caregivers"],
+          "Photo: parent and child", "", True)}
+{help_sec("veterans", "Veterans", "Care for those who served.",
+          WHO[2][2],
+          ["Trauma-informed counseling",
+           "Support for persistent pain, trauma, or emotional distress",
+           "Help with a first visit or ongoing care"],
+          "Photo: veteran", "white", False)}
 <section id="hardship" class="sec sage"><div class="wrap narrow center">
   <span class="kicker">Financial hardship</span>
   <h2>Cost should never be the reason someone goes without care.</h2>
-  <p>Across everyone we serve, we give special consideration to individuals and families facing financial hardship. {ph("Income guidelines or documents needed, if any.")}</p>
+  <p>{COST_ANSWER[0]} {COST_ANSWER[1]} {ph("Income guidelines or documents needed, if any.")}</p>
   <a class="btn navy" href="get-help.html">See if you qualify</a>
 </div></section>
-{closer()}
+{closer(GIVE_H2, GIVE_P)}
 """)
 
 # ============================================================ STORIES
@@ -313,7 +355,7 @@ def story(cat):
 page("stories.html", "Stories of Hope", f"""
 {head("Stories of hope", "What access to care can mean.", "Real stories from people and families the Foundation has helped, shared with their permission.", "")}
 <section class="sec white"><div class="wrap">
-  {story("Trigeminal neuralgia")}
+  {story("Neurological conditions")}
   {story("Veterans").replace('class="split"', 'class="split flip"')}
   {story("Children &amp; families")}
 </div></section>
@@ -341,14 +383,14 @@ page("get-help.html", "Get Help", f"""
   <div><span class="kicker">Who can apply</span><h2>You may be eligible if&hellip;</h2>
     <ul class="dots">
       <li>{ph("e.g. you live in [state or area]")}</li>
-      <li>{ph("e.g. you are a veteran, a child or family, or living with trigeminal neuralgia or another neurological disorder")}</li>
+      <li>{ph("e.g. you are a veteran, a child or family, or living with trigeminal neuralgia, Parkinson&rsquo;s disease, or another neurological condition")}</li>
       <li>{ph("e.g. you meet the financial hardship guideline")}</li>
     </ul></div>
   <div><span class="kicker">What we may cover</span><h2>Help can include&hellip;</h2>
     <ul class="dots">
-      <li>{ph("e.g. visits with qualified physical health providers")}</li>
-      <li>{ph("e.g. counseling or mental health services")}</li>
-      <li>{ph("e.g. specialist care or treatment costs")}</li>
+      <li>An initial visit with a qualified provider</li>
+      <li>A series of visits when ongoing care is needed</li>
+      <li>Physical and mental health support, such as trauma-informed counseling</li>
     </ul>
     <p style="font-size:.9rem;color:var(--muted)">Assistance depends on available funds and is not guaranteed.</p></div>
 </div></section>
@@ -378,7 +420,7 @@ page("donate.html", "Donate", f"""
     <h2>What donations help fund</h2>
     <ul class="dots">
       <li><b>Access to care:</b> help paying for visits with qualified physical and mental health providers.</li>
-      <li><b>Specialist treatment:</b> support for costly care for trigeminal neuralgia and other neurological disorders.</li>
+      <li><b>Specialist treatment:</b> support for costly care for trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions.</li>
       <li><b>Veterans and families:</b> help when cost stands between them and care.</li>
     </ul>
     <p style="font-size:.95rem">{ph("Later: a line like 'Last year, 40 neighbors received $25,000 in care.'")}</p>
