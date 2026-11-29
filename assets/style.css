@@ -259,3 +259,6 @@ body.clean .ph { background: none; color: inherit; padding: 0; }
 .goal-three span { font: 800 clamp(1.2rem, 1.9vw, 1.55rem)/1.25 "Montserrat", sans-serif; color: var(--navy); padding: 6px 20px; }
 .goal-three span + span { border-left: 2px solid var(--green); }
 @media (max-width: 900px) { .goal-three { grid-template-columns: 1fr; gap: 12px; } .goal-three span + span { border-left: 0; } }
+/* goal: one clean centered paragraph; banner: statement only */
+.goal-para { font: italic 400 clamp(1.3rem, 2vw, 1.6rem)/1.6 "Lora", serif; color: var(--navy); max-width: 820px; margin: 12px auto 0; }
+.mission-title p:empty { display: none; }
