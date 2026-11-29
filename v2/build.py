@@ -77,7 +77,12 @@ def page(fn, title, body):
   <div class="legal">Carmen Care Foundation is a 501(c)(3) nonprofit organization, EIN {EIN}. Donations are tax-deductible to the extent allowed by law. &copy; 2026 Carmen Care Foundation.</div>
 </div></footer>
 <nav class="quickbar"><a href="tel:">&#9742; Call</a><a href="get-help.html">Get Help</a><a class="give" href="donate.html">Donate</a></nav>
-<div class="proto">PROTOTYPE v2 <button onclick="document.body.classList.toggle('clean')">Toggle placeholders</button><a href="../index.html">See v1</a></div>
+<div class="proto">PROTOTYPE v2 <button onclick="document.body.classList.toggle('clean')">Toggle placeholders</button><button class="alt-btn" onclick="ccfAlt(!document.body.classList.contains('alt'))">Alt colors</button><a href="../index.html">See v1</a></div>
+<script>
+/* Alt color test: emerald + pink, Donate door on the left. Remembered across pages; ?alt=1 / ?alt=0 in the URL sets it. */
+function ccfAlt(on) {{ document.body.classList.toggle('alt', on); try {{ localStorage.setItem('ccfAlt', on ? '1' : '0'); }} catch (e) {{}} }}
+(function () {{ var q = new URLSearchParams(location.search).get('alt'); var on = q !== null ? q === '1' : (function () {{ try {{ return localStorage.getItem('ccfAlt') === '1'; }} catch (e) {{ return false; }} }})(); ccfAlt(on); }})();
+</script>
 </body>
 </html>
 """)

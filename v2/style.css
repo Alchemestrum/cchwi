@@ -295,3 +295,22 @@ main p:last-child, main ul:last-child { margin-bottom: 0; }
 footer.foot { background: #E5ECF2; }
 footer.foot .legal { border-top-color: #CCD8E3; }
 footer.foot { background: #D5DFE8; } footer.foot .legal { border-top-color: #BFCDDA; }
+
+/* ===== ALT test palette (body.alt): emerald + baby pink, Donate door first ===== */
+body.alt { --peach: #FADDE6; --sage: #C4E8D4; --green-btn: #0E7A4E; --green-hov: #0A6340; --green: #2FA36B; }
+/* doors: Donate (emerald) on the left, Get help (pink) on the right */
+body.alt .door.give { order: -1;
+  padding-left: max(28px, calc((100vw - var(--max)) / 2 + 28px)); padding-right: 60px; }
+body.alt .door.need {
+  padding-left: 70px; padding-right: max(28px, calc((100vw - var(--max)) / 2 + 28px)); }
+body.alt .door.give .sun { left: auto; right: -200px; background: radial-gradient(circle, rgba(47,163,107,.35), rgba(47,163,107,0) 65%); }
+body.alt .door.need .sun { right: auto; left: -200px; background: radial-gradient(circle, rgba(236,150,178,.4), rgba(236,150,178,0) 65%); }
+/* donation bands follow the Donate door (emerald); Get Help stays pink */
+body.alt .sec.peach.tight { background: var(--sage); }
+body.alt .doc .tag { background: #FADDE6; color: #9C2F55; }
+body.alt .photo { background: linear-gradient(140deg, #FADDE6, #C4E8D4); }
+body.alt .proto .alt-btn { background: #C4E8D4; }
+@media (max-width: 820px) {
+  body.alt .door.need, body.alt .door.give { padding: 52px 28px; }
+}
+body.alt .sec.sage { background: var(--peach); }
