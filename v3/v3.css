@@ -138,3 +138,17 @@ footer.foot .legal { border-top-color: rgba(201,162,74,.35); color: #BCC8BF; }
 /* round 3: narrower copy column + more overlap so the left of the photo is not clipped */
 .hero3 { --cw: min(400px, 36vw); }
 .hero3 .art { right: calc(var(--cr) + var(--cw) - 100px); }
+
+/* round 4: photo + text are one unit, centered on any screen width */
+.hero3 {
+  --aw: calc(var(--h) * 1.7768);                       /* photo width from its 1672x941 shape */
+  --ov: 100px;                                         /* text overlaps the faded edge of the photo */
+  --total: calc(var(--aw) + var(--cw) - var(--ov));
+  --left: min(calc((100% - var(--total)) / 2), calc(100% - 28px - var(--total)));
+}
+.hero3 .art { left: var(--left); right: auto; width: var(--aw); }
+.hero3 .copy { left: calc(var(--left) + var(--aw) - var(--ov)); right: auto; }
+@media (max-width: 900px) {
+  .hero3 .art { left: auto; width: 100%; }
+  .hero3 .copy { left: auto; }
+}
