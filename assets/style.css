@@ -232,3 +232,8 @@ body.clean .ph { background: none; color: inherit; padding: 0; }
   .serve { grid-template-columns: 48px 1fr; padding: 18px; }
   .serve .go { display: none; }
 }
+/* mission banner carries the goal (no filler subline, no repeated heading below) */
+.mission-title { padding: 72px 0 64px; }
+.mission-title p { font: italic 400 1.22rem/1.65 "Lora", serif; color: #E6EDF4; max-width: 800px; padding-left: 22px; border-left: 3px solid var(--green); margin-top: 18px; }
+.mission-title::before { content: ""; position: absolute; right: 70px; bottom: -150px; width: 260px; height: 260px; border-radius: 50%; border: 22px solid rgba(233,169,59,.28); }
+.vision { margin-top: 0; padding-top: 0; border-top: 0; }
