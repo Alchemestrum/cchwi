@@ -268,3 +268,18 @@ h3 { font-size: 1.28rem; }
 .path-steps { margin-top: 34px; }
 .path-steps .dot { width: 54px; height: 54px; font-size: 1.35rem; margin-bottom: 12px; }
 @media (min-width: 821px) { .path-steps .step, .path-steps .step:last-of-type { height: 190px; } }
+
+/* ===== round 2: less vertical white space ===== */
+.sec { padding: 60px 0; }
+.sec.tight { padding: 40px 0; }
+.ph-head { padding: 48px 0 40px; }
+.pull { margin-bottom: 14px; }
+.pull-by { margin-bottom: 18px; }
+footer.foot { padding: 44px 0 22px; }
+footer.foot .legal { margin-top: 28px; padding-top: 16px; }
+.logo-foot { width: 190px; }
+footer.foot a { margin-bottom: 5px; }
+.path-steps + .center, .sec .center[style*="margin-top:50px"] { margin-top: 30px !important; }
+@media (max-width: 820px) { .sec { padding: 46px 0; } }
+/* no stray gap after the last paragraph in a block */
+main p:last-child, main ul:last-child { margin-bottom: 0; }
