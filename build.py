@@ -218,9 +218,15 @@ board = "\n".join(
     for role in ["President", "Vice President", "Treasurer", "Secretary", "Board Member", "Board Member"]
 )
 page("mission.html", "Our Mission", f"""
-{title_banner("Our mission statement", "Offering hope for physical and mental health to those in need.", "Carmen Care Foundation exists to relieve suffering and improve quality of life for individuals experiencing emotional trauma, severe neurological pain, and complex chronic conditions, by expanding access to therapeutic, non-invasive, integrative interventions, support, education, and charitable care.").replace('class="page-title"', 'class="page-title mission-title"')}
+{title_banner("Our mission statement", "Offering hope for physical and mental health to those in need.", "We relieve suffering and improve quality of life by expanding access to care.").replace('class="page-title"', 'class="page-title mission-title"')}
 
 <section class="strip white"><div class="wrap">
+<div class="goal-block">
+<span class="eyebrow">Our goal</span>
+<p class="goal-lead">Carmen Care Foundation exists to relieve suffering and improve quality of life for individuals experiencing</p>
+<div class="goal-three"><span>Emotional trauma</span><span>Severe neurological pain</span><span>Complex chronic conditions</span></div>
+<p class="goal-tail">by expanding access to therapeutic, non-invasive, integrative interventions, support, education, and charitable care.</p>
+</div>
 <div class="vision">
 <div class="vision-head">
 <span class="eyebrow">Our vision</span>

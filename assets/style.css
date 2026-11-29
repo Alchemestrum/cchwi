@@ -250,3 +250,12 @@ body.clean .ph { background: none; color: inherit; padding: 0; }
 .vision-how li { background: var(--white); color: var(--navy); font: 700 .92rem "Montserrat", sans-serif; padding: 9px 16px; border-radius: 999px; }
 .vision-how .how-end { grid-column: 1 / -1; margin: 6px 0 0; font: italic 400 1.2rem/1.55 "Lora", serif; color: var(--navy); }
 @media (max-width: 900px) { .vision-groups, .vision-how { grid-template-columns: 1fr; } }
+/* banner: one focused line under the mission statement */
+.mission-title p { font-size: 1.35rem; max-width: 640px; }
+/* goal: three things we relieve, set large */
+.goal-block { text-align: center; max-width: 980px; margin: 0 auto 64px; padding-bottom: 56px; border-bottom: 1px solid #E4E0D6; }
+.goal-lead, .goal-tail { font: italic 400 1.2rem/1.6 "Lora", serif; color: var(--muted); max-width: 720px; margin: 8px auto 0; }
+.goal-three { display: grid; grid-template-columns: repeat(3, 1fr); margin: 26px 0; }
+.goal-three span { font: 800 clamp(1.2rem, 1.9vw, 1.55rem)/1.25 "Montserrat", sans-serif; color: var(--navy); padding: 6px 20px; }
+.goal-three span + span { border-left: 2px solid var(--green); }
+@media (max-width: 900px) { .goal-three { grid-template-columns: 1fr; gap: 12px; } .goal-three span + span { border-left: 0; } }
