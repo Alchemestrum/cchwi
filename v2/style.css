@@ -209,3 +209,16 @@ body.clean .ph { background: none; color: inherit; padding: 0; }
 /* full logo: home mission section + footer */
 .logo-hero { width: min(420px, 80%); margin: 0 auto 56px; }
 .logo-foot { width: 250px; max-width: 100%; }
+/* doors: align content with the header column, shorter, smaller headings */
+.doors { min-height: clamp(420px, 60vh, 600px); }
+.door { padding-top: 70px; padding-bottom: 70px; }
+.door.need { padding-left: max(28px, calc((100vw - var(--max)) / 2 + 28px)); padding-right: 60px; }
+.door.give { padding-left: 70px; padding-right: max(28px, calc((100vw - var(--max)) / 2 + 28px)); }
+.door h1 { font-size: clamp(2.3rem, 3.6vw, 3.3rem); }
+.door p { font-size: 1.05rem; }
+@media (max-width: 820px) {
+  .doors { min-height: 0; }
+  .door.need, .door.give { padding: 56px 28px; }
+}
+.door { justify-content: flex-start; padding-top: clamp(60px, 11vh, 120px); }
+.door p { max-width: 34ch; }
