@@ -159,25 +159,33 @@ page("index.html", "Home", f"""
 </div>
 </div></section>
 
-<section class="strip white"><div class="wrap">
-<div class="center narrow"><span class="eyebrow">Why we exist</span><h2>When the cost of care stands in the way</h2></div>
-<div class="grid g3" style="margin-top:36px">
-<div class="card top-sun"><h3>A family</h3><p>A family may finally find a provider who understands their child&rsquo;s needs and still be unable to afford the visits.</p></div>
-<div class="card top-green"><h3>Someone in pain</h3><p>Someone living with severe facial pain may have already spent much of their savings looking for relief.</p></div>
-<div class="card top-navy"><h3>A veteran</h3><p>A veteran may be ready to reach out for support and find that the cost puts it out of reach.</p></div>
+<section class="strip white"><div class="wrap cost-split">
+<div>
+<span class="eyebrow">Why we exist</span>
+<h2>When the cost of care stands in the way</h2>
+<ul class="vignette-list">
+<li><b>A family</b> may finally find a provider who understands their child&rsquo;s needs and still be unable to afford the visits.</li>
+<li><b>Someone living with severe facial pain</b> may have already spent much of their savings looking for relief.</li>
+<li><b>A veteran</b> may be ready to reach out for support and find that the cost puts it out of reach.</li>
+</ul>
 </div>
-<div class="center narrow" style="margin-top:34px">
-<p class="lead">Carmen Care Foundation helps eligible individuals and families cover the cost of care.</p>
+<aside class="answer-panel">
+<p class="big">Carmen Care Foundation helps eligible individuals and families <span>cover the cost of care.</span></p>
 <p>Donations and grants can help pay for an initial visit or support a series of visits when ongoing care is needed.</p>
-</div>
+<a class="btn" href="how-we-help.html">See how we help</a>
+</aside>
 </div></section>
 
-<section class="strip"><div class="wrap">
-<div class="center narrow"><span class="eyebrow">Who we serve</span><h2>Care should not depend on what you can afford.</h2></div>
-<div class="grid g3" style="margin-top:40px">
-<div class="card top-green">{icon("nerve","green")}<h3>People Living with Neurological Conditions</h3><p>We help people living with trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions access care and support suited to their needs.</p><a class="more" href="how-we-help.html#tn">Learn more &rarr;</a></div>
-<div class="card top-sun">{icon("family","sun")}<h3>Children &amp; Families</h3><p>We help families access individualized support for autistic children, children facing emotional challenges, and children who have been adopted, as well as counseling and support for parents and caregivers.</p><a class="more" href="how-we-help.html#families">Learn more &rarr;</a></div>
-<div class="card top-navy">{icon("star","navy")}<h3>Veterans</h3><p>We help veterans facing persistent pain, trauma, or emotional distress access physical and mental health support through qualified providers.</p><a class="more" href="how-we-help.html#veterans">Learn more &rarr;</a></div>
+<section class="strip"><div class="wrap serve-split">
+<div class="serve-head">
+<span class="eyebrow">Who we serve</span>
+<h2>Care should not depend on what you can afford.</h2>
+<p>Three groups are at the heart of our work. Choose one to see what support can look like.</p>
+</div>
+<div class="serve-list">
+<a class="serve" href="how-we-help.html#tn">{icon("nerve","green")}<div><h3>People Living with Neurological Conditions</h3><p>We help people living with trigeminal neuralgia, Parkinson&rsquo;s disease, and other neurological conditions access care and support suited to their needs.</p></div><span class="go">&rarr;</span></a>
+<a class="serve" href="how-we-help.html#families">{icon("family","sun")}<div><h3>Children &amp; Families</h3><p>We help families access individualized support for autistic children, children facing emotional challenges, and children who have been adopted, as well as counseling and support for parents and caregivers.</p></div><span class="go">&rarr;</span></a>
+<a class="serve" href="how-we-help.html#veterans">{icon("star","navy")}<div><h3>Veterans</h3><p>We help veterans facing persistent pain, trauma, or emotional distress access physical and mental health support through qualified providers.</p></div><span class="go">&rarr;</span></a>
 </div>
 </div></section>
 
@@ -213,10 +221,16 @@ page("mission.html", "Our Mission", f"""
 {title_banner("Our Mission", "Offering hope for physical and mental health to those in need.", "Why the Foundation exists, who we serve, and the people who lead us.")}
 
 <section class="strip white"><div class="wrap">
-<div class="center narrow"><span class="eyebrow">Mission statement</span><h2>What we work toward</h2></div>
-<div class="grid g2" style="margin-top:36px;align-items:stretch">
-<div class="card top-green"><h3>Our Goal</h3><p>Carmen Care Foundation exists to relieve suffering and improve quality of life for individuals experiencing emotional trauma, severe neurological pain, and complex chronic conditions, by expanding access to therapeutic, non-invasive, integrative interventions, support, education, and charitable care.</p></div>
-<div class="card top-sun"><h3>Our Vision</h3><p>The Foundation serves underserved populations, including children and families impacted by traumatic mental health histories or autism spectrum-related challenges, individuals affected by trigeminal neuralgia, veterans experiencing chronic pain or service-related neurological conditions, and individuals living with rare or difficult-to-treat neurological and pain-based disorders.</p><p>Through charitable assistance, public education, research initiatives, and therapeutic activities, the Foundation works to provide hope, support, and access to care for those who lack financial or medical resources.</p></div>
+<div class="goal center">
+<span class="eyebrow">Mission statement &middot; Our goal</span>
+<p class="goal-text">Carmen Care Foundation exists to relieve suffering and improve quality of life for individuals experiencing emotional trauma, severe neurological pain, and complex chronic conditions, by expanding access to therapeutic, non-invasive, integrative interventions, support, education, and charitable care.</p>
+</div>
+<div class="vision">
+<h2>Our vision</h2>
+<div class="vision-cols">
+<p>The Foundation serves underserved populations, including children and families impacted by traumatic mental health histories or autism spectrum-related challenges, individuals affected by trigeminal neuralgia, veterans experiencing chronic pain or service-related neurological conditions, and individuals living with rare or difficult-to-treat neurological and pain-based disorders.</p>
+<p>Through charitable assistance, public education, research initiatives, and therapeutic activities, the Foundation works to provide hope, support, and access to care for those who lack financial or medical resources.</p>
+</div>
 </div>
 </div></section>
 
