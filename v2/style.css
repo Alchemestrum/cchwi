@@ -283,3 +283,9 @@ footer.foot a { margin-bottom: 5px; }
 @media (max-width: 820px) { .sec { padding: 46px 0; } }
 /* no stray gap after the last paragraph in a block */
 main p:last-child, main ul:last-child { margin-bottom: 0; }
+
+/* ===== palette: peach -> soft baby blue ===== */
+:root { --peach: #DCEAF6; }
+.door.need .sun { background: radial-gradient(circle, rgba(126,174,216,.45), rgba(126,174,216,0) 65%); }
+.doc .tag { color: #1F5D8E; }
+.photo { background: linear-gradient(140deg, #D3E4F3, #DDE6C6); }
