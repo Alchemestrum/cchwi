@@ -125,9 +125,11 @@ page("index.html", "Home", f"""
   <a href="financials.html">See our financials &rarr;</a>
 </div></div>
 
-<section class="sec"><div class="wrap">
-  <img class="logo-hero" src="../assets/logo.png" alt="Carmen Care Foundation: offering hope for physical and mental health to those in need">
-  <p class="statement narrow center">Carmen Care Foundation helps people living with <b>trigeminal neuralgia</b> and other neurological disorders, as well as <b>veterans</b>, <b>children, and families</b> facing financial hardship, access physical and mental health support through qualified providers.</p>
+<section class="sec intro"><div class="wrap split">
+  <div>
+    <img class="logo-hero" src="../assets/logo.png" alt="Carmen Care Foundation: offering hope for physical and mental health to those in need">
+    <p class="statement">Carmen Care Foundation helps people living with <b>trigeminal neuralgia</b> and other neurological disorders, as well as <b>veterans</b>, <b>children, and families</b> facing financial hardship, access physical and mental health support through qualified providers.</p>
+  </div>
   <img class="big-photo" src="{HERO}" alt="Veterans, parents, grandparents, and children smiling together">
 </div></section>
 
